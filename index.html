@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mirae Groups — a web development company crafting fast, responsive and scalable digital experiences. Build smarter with us." />
+  <meta name="theme-color" content="#9D7BBE" />
+  <title>Mirae Groups — Build Smarter Digital Experiences</title>
+
+  <!-- Avoid theme flash before script.js loads -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mirae-theme');
+        if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===================== LOADING SCREEN ===================== -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__brand">
+        <span class="loader__logo">M</span>
+        <span class="loader__name">Mirae<span class="loader__accent">Groups</span></span>
+      </div>
+      <div class="loader__bar"><span class="loader__bar-fill"></span></div>
+      <p class="loader__tag">Building something extraordinary…</p>
+    </div>
+  </div>
+
+  <!-- ===================== SCROLL PROGRESS ===================== -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ===================== CURSOR GLOW ===================== -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar" id="navbar">
+    <nav class="nav container" aria-label="Primary">
+      <a href="#home" class="nav__brand" aria-label="Mirae Groups home">
+        <span class="nav__logo" aria-hidden="true">M</span>
+        <span class="nav__brand-text">Mirae<span class="nav__brand-accent">Groups</span></span>
+      </a>
+
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#home" class="nav__link is-active" data-section="home">Home</a></li>
+        <li class="nav__dropdown">
+          <button class="nav__link nav__dropdown-toggle" aria-haspopup="true" aria-expanded="false" id="servicesToggle">
+            Services <i class="fa-solid fa-chevron-down nav__caret" aria-hidden="true"></i>
+          </button>
+          <ul class="nav__dropdown-menu" aria-label="Services">
+            <li><a href="#services" class="nav__dropdown-link">Web Development</a></li>
+            <li><a href="#services" class="nav__dropdown-link">UI/UX Design</a></li>
+            <li><a href="#services" class="nav__dropdown-link">E-Commerce</a></li>
+            <li><a href="#services" class="nav__dropdown-link">SEO Optimization</a></li>
+          </ul>
+        </li>
+        <li><a href="#about" class="nav__link" data-section="about">About</a></li>
+        <li><a href="#contact" class="nav__link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode" title="Toggle theme">
+          <i class="fa-solid fa-sun theme-toggle__sun" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon theme-toggle__moon" aria-hidden="true"></i>
+        </button>
+        <a href="#contact" class="btn btn--primary btn--sm nav__cta magnetic" data-hover-text="Okay, let's do this 👀"><span class="btn__label">Get Started</span></a>
+        <button class="nav__hamburger" id="navHamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="home">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="blob blob--1"></span>
+        <span class="blob blob--2"></span>
+        <span class="blob blob--3"></span>
+        <div class="hero__grid"></div>
+      </div>
+
+      <!-- Floating cute badges + dreamy sparkles -->
+      <div class="hero__badges" aria-hidden="true">
+        <span class="hero__badge-chip hero__badge-chip--1"><span>✨</span> Pixel Perfect</span>
+        <span class="hero__badge-chip hero__badge-chip--2"><span>💻</span> Developer Approved</span>
+        <span class="hero__badge-chip hero__badge-chip--3"><span>🚀</span> Lightning Fast</span>
+        <span class="hero__badge-chip hero__badge-chip--4"><span>☕</span> Powered by Coffee</span>
+        <span class="hero__sparkle hero__sparkle--1"></span>
+        <span class="hero__sparkle hero__sparkle--2"></span>
+        <span class="hero__sparkle hero__sparkle--3"></span>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__content reveal" data-anim="fade-up">
+          <span class="hero__badge">
+            <span class="hero__badge-dot"></span> Web Development Studio
+          </span>
+          <h1 class="hero__title">
+            Build Smarter.<br />
+            Build Better.<br />
+            <span class="hero__title-accent">Build with Mirae Groups.</span>
+          </h1>
+          <p class="hero__tagline">
+            We design and develop fast, responsive and scalable digital experiences that help
+            businesses turn ideas into powerful products.
+          </p>
+          <div class="hero__cta">
+            <a href="#contact" class="btn btn--primary btn--lg magnetic" data-hover-text="Okay, let's do this 👀">
+              <span class="btn__label">Get Started <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            </a>
+            <a href="#services" class="btn btn--ghost btn--lg">
+              <i class="fa-solid fa-layer-group" aria-hidden="true"></i> Explore Services
+            </a>
+          </div>
+
+          <div class="hero__stats glass">
+            <div class="hero__stat">
+              <span class="hero__stat-num">150+</span>
+              <span class="hero__stat-label">Projects</span>
+            </div>
+            <div class="hero__stat">
+              <span class="hero__stat-num">100+</span>
+              <span class="hero__stat-label">Clients</span>
+            </div>
+            <div class="hero__stat">
+              <span class="hero__stat-num">5+</span>
+              <span class="hero__stat-label">Years</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABSTRACT 3D HERO VISUAL -->
+        <div class="hero__visual reveal" data-anim="fade-left" aria-hidden="true">
+          <div class="visual">
+            <div class="visual__orb visual__orb--violet"></div>
+            <div class="visual__orb visual__orb--magenta"></div>
+            <div class="visual__orb visual__orb--lilac"></div>
+            <div class="visual__ring"></div>
+            <div class="visual__ring visual__ring--2"></div>
+
+            <div class="visual__panel glass">
+              <div class="visual__panel-head">
+                <span class="visual__dot"></span><span class="visual__dot"></span><span class="visual__dot"></span>
+                <span class="visual__panel-title">build.js</span>
+              </div>
+              <div class="visual__code">
+                <span class="code-k">const</span> <span class="code-v">mirae</span> = <span class="code-f">build</span>({<br />
+                &nbsp;&nbsp;fast: <span class="code-t">true</span>,<br />
+                &nbsp;&nbsp;scale: <span class="code-t">"infinite"</span>,<br />
+                &nbsp;&nbsp;design: <span class="code-t">"premium"</span><br />
+                });
+              </div>
+            </div>
+
+            <div class="visual__light" aria-hidden="true"></div>
+
+            <div class="visual__snippet glass">
+              <div class="visual__snippet-head"><span class="dot"></span> vibe.js</div>
+              <div class="visual__code">
+                <span class="code-k">const</span> <span class="code-v">mirae</span> = {<br />
+                &nbsp;&nbsp;vibe: <span class="code-t">"cute"</span>,<br />
+                &nbsp;&nbsp;code: <span class="code-t">"clean"</span>,<br />
+                &nbsp;&nbsp;bugs: <span class="code-c">"not invited"</span><br />
+                };
+              </div>
+            </div>
+
+            <div class="visual__card glass visual__card--float1">
+              <span>⚡ Lightning Fast</span>
+            </div>
+            <div class="visual__card glass visual__card--float2">
+              <span>🛡 Secure</span>
+            </div>
+            <div class="visual__card glass visual__card--float3">
+              <span>📱 Responsive</span>
+            </div>
+
+            <span class="visual__particle"></span>
+            <span class="visual__particle visual__particle--2"></span>
+            <span class="visual__particle visual__particle--3"></span>
+
+            <div class="visual__status glass">
+              <span class="status-dot"></span> building something cute<span class="caret"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#features" class="hero__scroll" aria-label="Scroll to features">
+        <span class="hero__scroll-mouse"><span></span></span>
+      </a>
+    </section>
+
+    <!-- ===================== FEATURES ===================== -->
+    <section class="section features" id="features">
+      <div class="container">
+        <div class="section__head reveal" data-anim="fade-up">
+          <span class="section__eyebrow">Why Mirae</span>
+          <h2 class="section__title">Crafted for performance, built to last</h2>
+          <p class="section__subtitle">
+            Every project we ship is optimised, responsive and engineered with modern best practices.
+          </p>
+        </div>
+
+        <div class="features__grid">
+          <article class="feature-card glass tilt" data-anim="fade-up" tabindex="0">
+            <div class="feature-card__icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div>
+            <h3 class="feature-card__title">Lightning Fast</h3>
+            <p class="feature-card__desc">Optimized websites with excellent performance.</p>
+            <div class="feature-card__panel">
+              <p>We minify, lazy-load and cache intelligently so your visitors never wait. Sub-second loads, every time.</p>
+              <a href="#contact" class="feature-card__more">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="feature-card glass tilt" data-anim="fade-up" tabindex="0">
+            <div class="feature-card__icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></div>
+            <h3 class="feature-card__title">Responsive Design</h3>
+            <p class="feature-card__desc">Perfect experience across desktop, tablet and mobile.</p>
+            <div class="feature-card__panel">
+              <p>Fluid layouts and adaptive components tested at 1920, 1366, 768, 480 and 375px for pixel-perfect consistency.</p>
+              <a href="#contact" class="feature-card__more">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="feature-card glass tilt" data-anim="fade-up" tabindex="0">
+            <div class="feature-card__icon"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i></div>
+            <h3 class="feature-card__title">SEO Optimized</h3>
+            <p class="feature-card__desc">Built with modern SEO and performance practices.</p>
+            <div class="feature-card__panel">
+              <p>Semantic markup, structured data and clean URLs give your business the visibility it deserves on search.</p>
+              <a href="#contact" class="feature-card__more">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="feature-card glass tilt" data-anim="fade-up" tabindex="0">
+            <div class="feature-card__icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+            <h3 class="feature-card__title">Secure &amp; Reliable</h3>
+            <p class="feature-card__desc">Secure architecture and dependable technology.</p>
+            <div class="feature-card__panel">
+              <p>Hardened stacks, HTTPS everywhere and monitored uptime keep your product safe and always online.</p>
+              <a href="#contact" class="feature-card__more">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SERVICES ===================== -->
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section__head reveal" data-anim="fade-up">
+          <span class="section__eyebrow">What we do</span>
+          <h2 class="section__title">Services tailored to your growth</h2>
+          <p class="section__subtitle">From first sketch to launch and beyond — full-cycle web development.</p>
+        </div>
+
+        <div class="services__grid">
+          <article class="service-card glass tilt" data-anim="fade-up">
+            <div class="service-card__icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+            <h3 class="service-card__title">Web Development</h3>
+            <p class="service-card__desc">Custom, scalable websites and web apps built with modern frameworks.</p>
+            <span class="service-card__accent" aria-hidden="true"></span>
+          </article>
+
+          <article class="service-card glass tilt" data-anim="fade-up">
+            <div class="service-card__icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></div>
+            <h3 class="service-card__title">UI/UX Design</h3>
+            <p class="service-card__desc">Elegant, research-led interfaces that users love to interact with.</p>
+            <span class="service-card__accent" aria-hidden="true"></span>
+          </article>
+
+          <article class="service-card glass tilt" data-anim="fade-up">
+            <div class="service-card__icon"><i class="fa-solid fa-tablet-screen-button" aria-hidden="true"></i></div>
+            <h3 class="service-card__title">Responsive Websites</h3>
+            <p class="service-card__desc">Fluid, device-agnostic layouts that look perfect everywhere.</p>
+            <span class="service-card__accent" aria-hidden="true"></span>
+          </article>
+
+          <article class="service-card glass tilt" data-anim="fade-up">
+            <div class="service-card__icon"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></div>
+            <h3 class="service-card__title">E-Commerce Development</h3>
+            <p class="service-card__desc">High-converting stores with secure checkout and inventory tools.</p>
+            <span class="service-card__accent" aria-hidden="true"></span>
+          </article>
+
+          <article class="service-card glass tilt" data-anim="fade-up">
+            <div class="service-card__icon"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i></div>
+            <h3 class="service-card__title">SEO Optimization</h3>
+            <p class="service-card__desc">Technical SEO that puts your brand in front of the right audience.</p>
+            <span class="service-card__accent" aria-hidden="true"></span>
+          </article>
+
+          <article class="service-card glass tilt" data-anim="fade-up">
+            <div class="service-card__icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div>
+            <h3 class="service-card__title">Website Maintenance</h3>
+            <p class="service-card__desc">Ongoing updates, monitoring and support so you stay worry-free.</p>
+            <span class="service-card__accent" aria-hidden="true"></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section about" id="about">
+      <div class="container about__inner">
+        <div class="about__content reveal" data-anim="fade-right">
+          <span class="section__eyebrow">About Mirae Groups</span>
+          <h2 class="section__title">A studio obsessed with modern digital craft</h2>
+          <p class="about__text">
+            Mirae Groups is a web development company focused on building modern, responsive and
+            scalable digital experiences. We combine elegant UI/UX with business-focused engineering
+            to turn ambitious ideas into reliable products.
+          </p>
+          <ul class="about__list">
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Modern web development &amp; architecture</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Performance-first, scalable builds</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Elegant, accessible UI/UX design</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Solutions built around your business</li>
+          </ul>
+          <a href="#contact" class="btn btn--primary">Work With Us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="about__visual reveal" data-anim="fade-left" aria-hidden="true">
+          <div class="about-visual glass">
+            <div class="about-visual__ring"></div>
+            <div class="about-visual__core">
+              <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+            </div>
+            <div class="about-visual__chip about-visual__chip--1 glass"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Launch</div>
+            <div class="about-visual__chip about-visual__chip--2 glass"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Growth</div>
+            <div class="about-visual__chip about-visual__chip--3 glass"><i class="fa-solid fa-gem" aria-hidden="true"></i> Quality</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WHY CHOOSE US ===================== -->
+    <section class="section why" id="why">
+      <div class="container">
+        <div class="section__head reveal" data-anim="fade-up">
+          <span class="section__eyebrow">Why choose us</span>
+          <h2 class="section__title">Partners, not just developers</h2>
+        </div>
+        <div class="why__grid">
+          <div class="why__item reveal" data-anim="scale">
+            <div class="why__icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
+            <h3>Experienced Team</h3>
+            <p>A senior crew of designers and engineers who ship polished work.</p>
+          </div>
+          <div class="why__item reveal" data-anim="scale">
+            <div class="why__icon"><i class="fa-solid fa-microchip" aria-hidden="true"></i></div>
+            <h3>Modern Technology</h3>
+            <p>We use current, reliable stacks — no legacy baggage.</p>
+          </div>
+          <div class="why__item reveal" data-anim="scale">
+            <div class="why__icon"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i></div>
+            <h3>Fast Delivery</h3>
+            <p>Agile sprints that get you to launch without cutting quality.</p>
+          </div>
+          <div class="why__item reveal" data-anim="scale">
+            <div class="why__icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></div>
+            <h3>Reliable Support</h3>
+            <p>Responsive help whenever you need it, long after launch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== STATISTICS ===================== -->
+    <section class="section stats" id="stats">
+      <div class="container stats__grid">
+        <div class="stat reveal" data-anim="fade-up">
+          <span class="stat__num" data-count="150" data-suffix="+">0</span>
+          <span class="stat__label">Projects</span>
+        </div>
+        <div class="stat reveal" data-anim="fade-up">
+          <span class="stat__num" data-count="100" data-suffix="+">0</span>
+          <span class="stat__label">Clients</span>
+        </div>
+        <div class="stat reveal" data-anim="fade-up">
+          <span class="stat__num" data-count="5" data-suffix="+">0</span>
+          <span class="stat__label">Years Experience</span>
+        </div>
+        <div class="stat reveal" data-anim="fade-up">
+          <span class="stat__num" data-count="24" data-suffix="/7">0</span>
+          <span class="stat__label">Support</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PORTFOLIO ===================== -->
+    <section class="section portfolio" id="portfolio">
+      <div class="container">
+        <div class="section__head reveal" data-anim="fade-up">
+          <span class="section__eyebrow">Selected work</span>
+          <h2 class="section__title">Projects we're proud of</h2>
+          <p class="section__subtitle">A peek at fictional showcases built with the Mirae visual identity.</p>
+        </div>
+
+        <div class="portfolio__grid">
+          <article class="project-card glass tilt" data-anim="fade-up">
+            <div class="project-card__preview project-card__preview--1" aria-hidden="true">
+              <span class="project-card__mock-bar"></span>
+              <span class="project-card__mock-block"></span>
+              <span class="project-card__mock-block project-card__mock-block--sm"></span>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__cat">Web App</span>
+              <h3 class="project-card__title">Nova Dashboard</h3>
+              <p class="project-card__desc">A real-time analytics dashboard with glassmorphic widgets.</p>
+            </div>
+            <div class="project-card__overlay">
+              <a href="#contact" class="btn btn--light btn--sm">View Project <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card glass tilt" data-anim="fade-up">
+            <div class="project-card__preview project-card__preview--2" aria-hidden="true">
+              <span class="project-card__mock-circle"></span>
+              <span class="project-card__mock-block"></span>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__cat">E-Commerce</span>
+              <h3 class="project-card__title">Lumière Store</h3>
+              <p class="project-card__desc">A boutique store with fast, secure checkout flows.</p>
+            </div>
+            <div class="project-card__overlay">
+              <a href="#contact" class="btn btn--light btn--sm">View Project <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card glass tilt" data-anim="fade-up">
+            <div class="project-card__preview project-card__preview--3" aria-hidden="true">
+              <span class="project-card__mock-grid"></span>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__cat">Brand Site</span>
+              <h3 class="project-card__title">Aurora Labs</h3>
+              <p class="project-card__desc">A marketing site with scroll-driven storytelling.</p>
+            </div>
+            <div class="project-card__overlay">
+              <a href="#contact" class="btn btn--light btn--sm">View Project <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card glass tilt" data-anim="fade-up">
+            <div class="project-card__preview project-card__preview--4" aria-hidden="true">
+              <span class="project-card__mock-block"></span>
+              <span class="project-card__mock-block project-card__mock-block--sm"></span>
+              <span class="project-card__mock-bar"></span>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__cat">SaaS</span>
+              <h3 class="project-card__title">Pulse CRM</h3>
+              <p class="project-card__desc">A customer platform with automation at its core.</p>
+            </div>
+            <div class="project-card__overlay">
+              <a href="#contact" class="btn btn--light btn--sm">View Project <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card glass tilt" data-anim="fade-up">
+            <div class="project-card__preview project-card__preview--5" aria-hidden="true">
+              <span class="project-card__mock-circle"></span>
+              <span class="project-card__mock-grid"></span>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__cat">Mobile Web</span>
+              <h3 class="project-card__title">Orbit Fitness</h3>
+              <p class="project-card__desc">A progressive web app for workouts and tracking.</p>
+            </div>
+            <div class="project-card__overlay">
+              <a href="#contact" class="btn btn--light btn--sm">View Project <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card glass tilt" data-anim="fade-up">
+            <div class="project-card__preview project-card__preview--6" aria-hidden="true">
+              <span class="project-card__mock-bar"></span>
+              <span class="project-card__mock-block"></span>
+              <span class="project-card__mock-circle"></span>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__cat">Portfolio</span>
+              <h3 class="project-card__title">Studio Vela</h3>
+              <p class="project-card__desc">A creative portfolio with buttery micro-interactions.</p>
+            </div>
+            <div class="project-card__overlay">
+              <a href="#contact" class="btn btn--light btn--sm">View Project <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TESTIMONIALS ===================== -->
+    <section class="section testimonials" id="testimonials">
+      <div class="container">
+        <div class="section__head reveal" data-anim="fade-up">
+          <span class="section__eyebrow">Client love</span>
+          <h2 class="section__title">What our clients say</h2>
+        </div>
+
+        <div class="testimonials__grid">
+          <figure class="testimonial glass reveal" data-anim="fade-up">
+            <div class="testimonial__stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></div>
+            <blockquote>"Mirae Groups rebuilt our site and our conversions jumped 40%. The attention to detail was unreal."</blockquote>
+            <figcaption><span class="testimonial__avatar">AR</span><span><strong>Ava Reyes</strong><small>CMO, Lumière</small></span></figcaption>
+          </figure>
+
+          <figure class="testimonial glass reveal" data-anim="fade-up">
+            <div class="testimonial__stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></div>
+            <blockquote>"Fast, reliable and genuinely thoughtful partners. They treated our product like their own."</blockquote>
+            <figcaption><span class="testimonial__avatar">MK</span><span><strong>Marcus Kim</strong><small>Founder, Pulse CRM</small></span></figcaption>
+          </figure>
+
+          <figure class="testimonial glass reveal" data-anim="fade-up">
+            <div class="testimonial__stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></div>
+            <blockquote>"The most professional dev team we've worked with. Beautiful UI and rock-solid performance."</blockquote>
+            <figcaption><span class="testimonial__avatar">SN</span><span><strong>Sofia Nair</strong><small>Product Lead, Aurora Labs</small></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CTA ===================== -->
+    <section class="section cta" id="cta">
+      <div class="container">
+        <div class="cta__box glass reveal" data-anim="scale">
+          <div class="cta__bg" aria-hidden="true"></div>
+          <h2 class="cta__title">Ready to Build Something Extraordinary?</h2>
+          <p class="cta__text">Let's turn your idea into a powerful digital experience.</p>
+          <a href="#contact" class="btn btn--primary btn--lg">Start Your Project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section contact" id="contact">
+      <div class="container contact__inner">
+        <div class="contact__intro reveal" data-anim="fade-right">
+          <span class="section__eyebrow">Get in touch</span>
+          <h2 class="section__title">Let's start your project</h2>
+          <p class="contact__text">Tell us about your idea. We'll get back to you within one business day.</p>
+          <p class="contact__cute">Have an idea? Even if it's a little crazy, we like crazy. 👀</p>
+          <ul class="contact__info">
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> hello@miraegroups.com</li>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i> +1 (555) 012-3456</li>
+            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Remote-first, worldwide</li>
+          </ul>
+        </div>
+
+        <form class="contact__form glass reveal" id="contactForm" data-anim="fade-left" novalidate>
+          <div class="field">
+            <label for="cName">Name</label>
+            <input type="text" id="cName" name="name" autocomplete="name" placeholder="Your name" required />
+            <span class="field__error" data-error-for="cName"></span>
+          </div>
+          <div class="field">
+            <label for="cEmail">Email</label>
+            <input type="email" id="cEmail" name="email" autocomplete="email" placeholder="you@company.com" required />
+            <span class="field__error" data-error-for="cEmail"></span>
+          </div>
+          <div class="field">
+            <label for="cSubject">Subject</label>
+            <input type="text" id="cSubject" name="subject" placeholder="What's it about?" required />
+            <span class="field__error" data-error-for="cSubject"></span>
+          </div>
+          <div class="field">
+            <label for="cMessage">Message</label>
+            <textarea id="cMessage" name="message" rows="4" placeholder="Tell us a bit more…" required></textarea>
+            <span class="field__error" data-error-for="cMessage"></span>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block magnetic" data-hover-text="Don't be shy 😌"><span class="btn__label">Say Hello 👋 <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></span></button>
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+          <p class="form__note">This demo form validates locally and doesn't send email.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== NEWSLETTER ===================== -->
+    <section class="section newsletter" id="newsletter">
+      <div class="container">
+        <div class="newsletter__box glass reveal" data-anim="fade-up">
+          <div class="newsletter__text">
+            <h2>Get product tips &amp; updates</h2>
+            <p>Join the Mirae Groups newsletter — no spam, just signal.</p>
+            <p class="newsletter__cute">No spam. Pinky promise. 🤞</p>
+          </div>
+          <form class="newsletter__form" id="newsletterForm" novalidate>
+            <input type="email" id="nlEmail" placeholder="you@company.com" aria-label="Email address" required />
+            <button type="submit" class="btn btn--primary">Subscribe</button>
+            <span class="field__error" data-error-for="nlEmail"></span>
+          </form>
+          <p class="form__status" id="nlStatus" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" id="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#home" class="nav__brand" aria-label="Mirae Groups home">
+          <span class="nav__logo" aria-hidden="true">M</span>
+          <span class="nav__brand-text">Mirae<span class="nav__brand-accent">Groups</span></span>
+        </a>
+        <p>Building fast, responsive and scalable digital experiences for ambitious brands.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#services">Web Development</a></li>
+          <li><a href="#services">UI/UX</a></li>
+          <li><a href="#services">SEO</a></li>
+          <li><a href="#services">Maintenance</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#" data-legal="privacy">Privacy Policy</a></li>
+          <li><a href="#" data-legal="terms">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom container">
+      <p>© 2026 Mirae Groups. All Rights Reserved.</p>
+      <p class="footer__made">Crafted with <i class="fa-solid fa-heart" aria-hidden="true"></i> by Mirae Groups</p>
+    </div>
+  </footer>
+
+  <!-- ===================== BACK TO TOP ===================== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- ===================== LEGAL MODAL ===================== -->
+  <div class="modal" id="legalModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" data-close-modal aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <h2 id="modalTitle">Legal</h2>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
